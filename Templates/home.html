@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block content %}
+    {% for post in posts %}
+        <article class="content-section">
+          <div class="d-flex align-items-start">
+            <img class="rounded-circle article-img" 
+                 src="https://cdn-icons-png.flaticon.com/512/149/149071.png" 
+                 style="width: 65px; height: 65px; margin-right: 15px;">
+            
+            <div class="w-100">
+              <div class="article-metadata" style="border-bottom: 1px solid #333; margin-bottom: 8px;">
+                <a class="me-2 text-decoration-none" href="#" style="color: #74a2cf;">{{ post.author }}</a>
+                <small class="text-muted">{{ post.date_posted }}</small>
+              </div>
+
+              <h2><a class="article-title text-decoration-none" href="#" style="color: #fff; font-size: 1.8rem;">{{ post.title }}</a></h2>
+              <p class="article-content" style="color: #bbb;">{{ post.content }}</p>
+            </div>
+          </div>
+        </article>
+    {% endfor %}
+{% endblock content %}

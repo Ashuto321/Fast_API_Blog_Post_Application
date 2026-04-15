@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Blog</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Base Space Theme (Dark) */
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/1195933512829971101_0');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.3s ease;
+        }
+
+        /* Navbar Custom Color */
+        .bg-custom-blue {
+            background-color: #4a6d8c !important; 
+        }
+
+        .navbar-brand {
+            font-weight: 500;
+            font-size: 1.4rem;
+        }
+
+        /* Post Cards with Glass Effect */
+        .content-section {
+            background: rgba(30, 30, 30, 0.6) !important;
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-img {
+            height: 65px;
+            width: 65px;
+            margin-right: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .article-metadata {
+            padding-bottom: 1px;
+            margin-bottom: 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-metadata a {
+            text-decoration: none;
+            color: #87cefa; 
+            font-weight: 500;
+        }
+
+        .article-title {
+            color: #ffffff !important;
+            font-weight: 400;
+            font-size: 2rem;
+            margin-top: 5px;
+            text-decoration: none;
+        }
+
+        .article-content {
+            color: #dddddd;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-section {
+            background: rgba(30, 30, 30, 0.6) !important;
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .list-group-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #eeeeee;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+        }
+
+        .list-group-item:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* LIGHT THEME OVERRIDES */
+        body.light-theme {
+            background: #f8f9fa !important;
+            color: #212529;
+        }
+
+        body.light-theme .content-section, 
+        body.light-theme .sidebar-section {
+            background: #ffffff !important;
+            color: #212529;
+            backdrop-filter: none;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        body.light-theme .article-title { color: #333333 !important; }
+        body.light-theme .article-content { color: #555555; }
+        body.light-theme .article-metadata { border-bottom: 1px solid #dee2e6; }
+        body.light-theme .article-metadata a { color: #007bff; }
+        
+        body.light-theme .list-group-item {
+            background-color: #ffffff;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-custom-blue shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="#">FastAPI Blog</a>
+        
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#">Home</a>
+            </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-light btn-sm">Login</button>
+            <button class="btn btn-light btn-sm fw-bold">Register</button>
+
+            <div class="dropdown">
+                <button class="btn btn-sm text-white dropdown-toggle" type="button" id="themeLabel" data-bs-toggle="dropdown" aria-expanded="false">
+                    🌓 Theme
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="themeLabel">
+                    <li><a class="dropdown-item" href="#" onclick="setTheme('light')">☀️ Light</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="setTheme('dark')">🌙 Dark</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            {% block content %}
+                <article class="content-section">
+                  <div class="d-flex">
+                    <img class="rounded-circle article-img" src="https://via.placeholder.com/150/555/fff?text=User">
+                    <div class="w-100">
+                      <div class="article-metadata">
+                        <a href="#">Corey Schafer</a>
+                        <small class="text-muted ms-2">April 20, 2025</small>
+                      </div>
+                      <h2><a class="article-title" href="#">FastAPI is Awesome</a></h2>
+                      <p class="article-content">This framework is really easy to use and super fast.</p>
+                    </div>
+                  </div>
+                </article>
+            {% endblock content %}
+        </div>
+
+        <div class="col-md-4">
+            <div class="sidebar-section">
+                <h3>Our Sidebar</h3>
+                <p>Select your favorite theme from the menu above!</p>
+
+                <ul class="list-group">
+                    <li class="list-group-item">Latest Posts</li>
+                    <li class="list-group-item">Announcements</li>
+                    <li class="list-group-item">Calendars</li>
+                    <li class="list-group-item">etc</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function setTheme(theme) {
+        const body = document.body;
+        const label = document.getElementById('themeLabel');
+
+        if (theme === 'light') {
+            body.classList.add('light-theme');
+            label.innerHTML = '☀️ Light';
+            localStorage.setItem('theme', 'light');
+        } else {
+            body.classList.remove('light-theme');
+            label.innerHTML = '🌙 Dark';
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+
+    // Apply saved theme on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            setTheme('light');
+        }
+    });
+</script>
+
+</body>
+</html>
